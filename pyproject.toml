@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collegedimag"
+version = "0.1.0"
+description = "Academic PDF retrieval and question answering with page citations"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pymupdf>=2.2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+collegedimag = "collegedimag.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["collegedimag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
