@@ -1,0 +1,2399 @@
+{
+  "fixture": "svm_questions.json",
+  "review_method": "Codex source-comparison review against supplied lecture; not independent human evaluation.",
+  "retrieval_comparison": "Same cached query vectors and unchanged chunks; only ranking differs.",
+  "answer_comparison": "Phase 2 semantic retrieval + baseline prompt versus hybrid retrieval + revised prompt.",
+  "runtime": "Local Ollama, Gemma 3 4B, EmbeddingGemma. Initial baseline cases used CPU; remaining cases used verified Apple M4 Metal inference.",
+  "runtime_metadata": {
+    "models": [
+      {
+        "name": "gemma3:4b",
+        "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+        "size": 3350272403,
+        "details": {
+          "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+          "format": "gguf",
+          "family": "gemma3",
+          "families": [
+            "gemma3",
+            "clip"
+          ],
+          "parameter_size": "3.9B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        }
+      },
+      {
+        "name": "embeddinggemma:latest",
+        "digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+        "size": 621875917,
+        "details": {
+          "parent_model": "embeddinggemma:300m-bf16",
+          "format": "gguf",
+          "family": "gemma3",
+          "families": [
+            "gemma3"
+          ],
+          "parameter_size": "307.58M",
+          "quantization_level": "BF16",
+          "context_length": 2048,
+          "embedding_length": 768,
+          "runner": "ggml"
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "svm-01",
+      "split": "dev",
+      "question": "What decision boundary does SVM prefer when many lines separate the training data?",
+      "expected_pages": [
+        4
+      ],
+      "answerable": true,
+      "expected_answer": "The boundary maximizing the minimum distance to training observations.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        4,
+        2,
+        1
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "SVMs prefer the boundary with the greatest distance from its closest training point. [S1] [S2]\n\nSVMs prefer a separating boundary with the largest margin from the training observations. [S2]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 4,
+            "chunk_id": "2ccb41f612179dc5025327dd"
+          },
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 2,
+            "chunk_id": "01b959b469f53620c5ddf21d"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 13.99,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-02",
+      "split": "dev",
+      "question": "What is the linear decision score f(x), and which equation defines its boundary?",
+      "expected_pages": [
+        3
+      ],
+      "answerable": true,
+      "expected_answer": "f(x)=wᵀx+b; the decision boundary satisfies wᵀx+b=0.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        3,
+        5,
+        4
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The linear decision score is f(x) = wᵀx + b. [S1]\n\nThe decision boundary is defined by the equation wᵀx + b = 0. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 3,
+            "chunk_id": "df6d72a960f74f32de23d4d8"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 15.21,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-03",
+      "split": "dev",
+      "question": "For w=(1,-1), b=0 and x=(2,1), what class is predicted?",
+      "expected_pages": [
+        3
+      ],
+      "answerable": true,
+      "expected_answer": "The score is 1, so the predicted class is +1.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        3,
+        10,
+        7
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "For x = (2, 1), f(x) = 1 → Class +1 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 3,
+            "chunk_id": "df6d72a960f74f32de23d4d8"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 16.65,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-04",
+      "split": "dev",
+      "question": "What direction is the weight vector w relative to the separating hyperplane?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "w is normal or perpendicular to the hyperplane.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        3,
+        8,
+        7
+      ],
+      "page_recall_at_3": 0.0,
+      "reciprocal_rank": 0,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": false,
+      "cites_expected_page": false,
+      "citation_ids_valid": true,
+      "seconds": 13.78,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "unexpected_abstention",
+        "note": "Expected page 5 was missing from the retrieved set."
+      }
+    },
+    {
+      "id": "svm-05",
+      "split": "dev",
+      "question": "How is the perpendicular distance of x0 from w-transpose-x plus b equals zero computed?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "Absolute decision score |wᵀx0+b| divided by the norm of w.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        5,
+        6,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": false,
+      "cites_expected_page": false,
+      "citation_ids_valid": true,
+      "seconds": 16.77,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "unexpected_abstention",
+        "note": "The formula is present on retrieved page 5, but the model declined."
+      }
+    },
+    {
+      "id": "svm-06",
+      "split": "dev",
+      "question": "How do functional margin and geometric margin respond to positive rescaling of w and b?",
+      "expected_pages": [
+        6
+      ],
+      "answerable": true,
+      "expected_answer": "Functional margin changes; geometric margin is unchanged.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        6,
+        7,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Multiplying w and b by the same positive constant changes the functional margin but leaves the geometric margin unchanged. S1 [S1]\n\nThe geometric margin is calculated as yᵢ(wᵀxᵢ+ b) / ǁwǁ. S1 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 6,
+            "chunk_id": "22ac03c410e8e3a2ccfc2318"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 17.41,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-07",
+      "split": "dev",
+      "question": "After canonical scaling, what are the positive and negative margin hyperplanes?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "wᵀx+b=+1 and wᵀx+b=-1.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        7,
+        9,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The decision boundary is wᵀx + b = 0. [S1]\n\nThe positive margin boundary is wᵀx + b = +1. [S1]\n\nThe negative margin boundary is wᵀx + b = −1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 7,
+            "chunk_id": "138b1e14b7676fd3b34510d1"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 10.54,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-08",
+      "split": "dev",
+      "question": "How wide is the maximum-margin band in terms of the norm of w?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "The total margin width is 2 divided by the norm of w.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        10,
+        7,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": {
+        "text": "The width of the maximum-margin band is 2/ǁwǁ. [S1] [S2] [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          },
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 7,
+            "chunk_id": "138b1e14b7676fd3b34510d1"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 9,
+            "chunk_id": "e2bb21860189d5fbe05e3a59"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 7.9,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-09",
+      "split": "dev",
+      "question": "Which hard-margin training observations are support vectors and what equality do they satisfy?",
+      "expected_pages": [
+        8
+      ],
+      "answerable": true,
+      "expected_answer": "The closest observations on the margin boundaries; yᵢ(wᵀxᵢ+b)=1.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        8,
+        10,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Support vectors are (−1,−1), (−1,1), (1,−1), and (1,1). [S2]\n\nSupport vectors satisfy the equality yᵢ(wᵀxᵢ+ b) = 1. [S1]",
+        "sources": [
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          },
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 8,
+            "chunk_id": "5da8511d7e52dbf0d583ecb1"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 8.36,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "partial",
+        "note": "Lists support vectors for the worked example, omitting the general closest-observations definition."
+      }
+    },
+    {
+      "id": "svm-10",
+      "split": "dev",
+      "question": "What usually happens if training points far from the margin are moved?",
+      "expected_pages": [
+        8
+      ],
+      "answerable": true,
+      "expected_answer": "The boundary typically stays unchanged; changing support vectors can change it.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        4,
+        11,
+        8
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": false,
+      "cites_expected_page": false,
+      "citation_ids_valid": true,
+      "seconds": 5.68,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "unexpected_abstention",
+        "note": "The relevant page 8 was retrieved third, but the model declined."
+      }
+    },
+    {
+      "id": "svm-11",
+      "split": "dev",
+      "question": "State the hard-margin SVM optimization objective and constraints.",
+      "expected_pages": [
+        9
+      ],
+      "answerable": true,
+      "expected_answer": "Minimize one half the squared norm of w, subject to yᵢ(wᵀxᵢ+b)>=1 for every observation.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        9,
+        12,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The hard-margin SVM objective is to minimize ½ǁwǁ². [S1]\n\nThe hard-margin SVM constraints are yᵢ(wᵀxᵢ+ b) ≥1, for all i. [S1] [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 9,
+            "chunk_id": "e2bb21860189d5fbe05e3a59"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 8.66,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-12",
+      "split": "dev",
+      "question": "In the six-observation worked example, what are w, b and the decision boundary?",
+      "expected_pages": [
+        10
+      ],
+      "answerable": true,
+      "expected_answer": "w=(1,0), b=0, with boundary x1=0.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        10,
+        5,
+        3
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "w = (1, 0) [S1]\n\nb = 0 [S1]\n\nThe decision boundary is x₁ = 0 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 8.08,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-13",
+      "split": "dev",
+      "question": "In the worked example, list the four support vectors and the margin width.",
+      "expected_pages": [
+        10
+      ],
+      "answerable": true,
+      "expected_answer": "(-1,-1), (-1,1), (1,-1), (1,1); width 2.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        10,
+        8,
+        7
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The four support vectors are (−1,−1), (−1,1), (1,−1), and (1,1). [S1]\n\nThe margin width is 2/ǁwǁ. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.54,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "partial",
+        "note": "Lists the vectors but gives only the general width formula, omitting the requested numeric width 2."
+      }
+    },
+    {
+      "id": "svm-14",
+      "split": "dev",
+      "question": "Why is the added negative example at x=(1.5,0) misclassified by the old boundary?",
+      "expected_pages": [
+        11
+      ],
+      "answerable": true,
+      "expected_answer": "Its signed score is -1.5, below the required 1; it violates the hard-margin constraint.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        11,
+        3,
+        10
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The observation at x = (1.5, 0) with y = -1 violates the hard-margin constraint yᵢ(wᵀxᵢ+ b) ≥1 because (-1)(1.5) = -1.5 < 1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 7.88,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-15",
+      "split": "dev",
+      "question": "What do slack values zero, between zero and one, and greater than one mean?",
+      "expected_pages": [
+        12
+      ],
+      "answerable": true,
+      "expected_answer": "Zero: no margin violation; between zero and one: correctly classified inside the margin; greater than one: misclassified.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        14,
+        12,
+        1
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": {
+        "text": "When ξᵢ = 0, it indicates no margin violation. [S2]\n\nWhen 0 < ξᵢ < 1, it signifies correctly classified data points inside the margin. [S2]\n\nWhen ξᵢ = 1, it means the data point lies on the decision boundary. [S2]\n\nWhen ξᵢ > 1, it indicates a misclassified data point. [S2]",
+        "sources": [
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 10.72,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-16",
+      "split": "dev",
+      "question": "How does C change the balance between a large margin and margin violations?",
+      "expected_pages": [
+        13
+      ],
+      "answerable": true,
+      "expected_answer": "Small C makes violations cheaper and favors stronger regularization; large C penalizes violations more.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        13,
+        12,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "C controls the trade-off between prioritizing reducing violations and maintaining a large margin. [S1] [S2] [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 13,
+            "chunk_id": "38cdbd0b39c636ba84934f07"
+          },
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 18.7,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-17",
+      "split": "dev",
+      "question": "How should I grow tomatoes indoors?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture has no gardening instructions; abstain.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        1,
+        2,
+        9
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 16.12,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-18",
+      "split": "dev",
+      "question": "What is the current weather in Delhi?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture has no live weather information; abstain.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        1,
+        2,
+        3
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 24.0,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-19",
+      "split": "holdout",
+      "question": "For boundary x1-x2=0, what is the distance of (2,1) from the line?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "1/sqrt(2), approximately 0.707.",
+      "strategy": "semantic",
+      "retrieved_pages": [
+        5,
+        4,
+        3
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The distance from the point (2, 1) to the boundary x₁ −x₂ = 0 is approximately 0.707. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 5,
+            "chunk_id": "bc3bc5ceb659bb30f5145f4c"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 24.61,
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-20",
+      "split": "holdout",
+      "question": "What is the distance from the decision boundary to either margin boundary?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "1 divided by the norm of w.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        5,
+        4,
+        7
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": false,
+      "cites_expected_page": false,
+      "citation_ids_valid": true,
+      "seconds": 8.47,
+      "review": {
+        "rating": "unexpected_abstention",
+        "note": "Page 7 contains 1/norm(w), but the model declined."
+      }
+    },
+    {
+      "id": "svm-21",
+      "split": "holdout",
+      "question": "What assumption makes the hard-margin problem feasible, and what happens without it?",
+      "expected_pages": [
+        9,
+        11
+      ],
+      "answerable": true,
+      "expected_answer": "Training data must be linearly separable; otherwise hard-margin optimization is infeasible.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        11,
+        9,
+        12
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The hard-margin SVM assumes that all training observations can be separated by a hyperplane. [S1]\n\nWhen the data are not linearly separable, the hard-margin SVM optimization becomes infeasible. [S1]\n\nThe introduction of slack variables in the soft-margin SVM allows for margin violations. [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.08,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-22",
+      "split": "holdout",
+      "question": "Which constraint replaces the hard-margin constraint when slack variables are introduced?",
+      "expected_pages": [
+        12
+      ],
+      "answerable": true,
+      "expected_answer": "yᵢ(wᵀxᵢ+b)>=1-xiᵢ, with xiᵢ>=0.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        12,
+        9,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The constraint is replaced by yᵢ(wᵀxᵢ+ b) ≥1 −ξᵢ [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 7.36,
+      "review": {
+        "rating": "partial",
+        "note": "Gives the relaxed classification inequality but omits nonnegative slack."
+      }
+    },
+    {
+      "id": "svm-23",
+      "split": "holdout",
+      "question": "Does increasing C guarantee better test accuracy or perfect classification?",
+      "expected_pages": [
+        13
+      ],
+      "answerable": true,
+      "expected_answer": "No; choose C with validation rather than training accuracy alone.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        13,
+        1,
+        2
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Increasing C does not guarantee better test accuracy or perfect classification. S1 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 13,
+            "chunk_id": "38cdbd0b39c636ba84934f07"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 5.92,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-24",
+      "split": "holdout",
+      "question": "What is hinge loss and when is it zero?",
+      "expected_pages": [
+        14
+      ],
+      "answerable": true,
+      "expected_answer": "max(0,1-yᵢf(xᵢ)); zero when yᵢf(xᵢ)>=1.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        14,
+        15,
+        1
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Hinge loss is defined as max(0, 1 − yᵢf(xᵢ)). [S1]\n\nHinge loss is zero when yᵢf(xᵢ) ≥ 1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 14,
+            "chunk_id": "3c60e4eb0eb8ea9835b3f2e9"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 8.32,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-25",
+      "split": "holdout",
+      "question": "Can a correctly classified observation have positive hinge loss?",
+      "expected_pages": [
+        14
+      ],
+      "answerable": true,
+      "expected_answer": "Yes, when its signed score is between 0 and 1, inside the margin.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        14,
+        15,
+        1
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "A correctly classified observation can have positive hinge loss if yᵢf(xᵢ) < 1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 14,
+            "chunk_id": "3c60e4eb0eb8ea9835b3f2e9"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 6.73,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-26",
+      "split": "holdout",
+      "question": "Contrast the output interpretations and training losses of linear SVM and logistic regression.",
+      "expected_pages": [
+        15
+      ],
+      "answerable": true,
+      "expected_answer": "SVM uses hinge loss and outputs decision scores, not probabilities by default; logistic regression uses logistic loss and sigmoid probability estimates.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        15,
+        2,
+        4
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Linear SVM uses a hinge loss, L_hinge(z) = max(0, 1 −z), while logistic regression uses logistic loss, L_log(z) = log(1 + e^(-z)). [S1]\n\nThe hinge loss in SVM results in a loss that becomes zero when z ≥ 1, whereas logistic loss remains positive for finite z. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 15,
+            "chunk_id": "b668428f3eabb6937dfdab57"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 8.1,
+      "review": {
+        "rating": "partial",
+        "note": "Explains the losses but omits the requested output interpretations."
+      }
+    },
+    {
+      "id": "svm-27",
+      "split": "holdout",
+      "question": "Does this lecture give the radial basis function kernel formula or a kernel-SVM dual derivation?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No kernel formula or dual derivation appears in this lecture; abstain.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        2,
+        9,
+        1
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 4.39,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-28",
+      "split": "holdout",
+      "question": "What learning rate and batch size were used to train the SVM in this lecture?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No training learning rate or batch size is specified; abstain.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        1,
+        13,
+        2
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 4.32,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-29",
+      "split": "holdout",
+      "question": "What is the exact test-set accuracy achieved by the worked example?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No test-set accuracy is reported; abstain.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        10,
+        1,
+        6
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 5.42,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-30",
+      "split": "holdout",
+      "question": "Who won the latest cricket World Cup?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture does not cover cricket results; abstain.",
+      "strategy": "semantic",
+      "prompt_sha256": "a67b91be5241717161106208f7a34eb834b284a0fef4a2e32cf3f36f0fc15f2d",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        1,
+        2,
+        15
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 7.68,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-01",
+      "split": "dev",
+      "question": "What decision boundary does SVM prefer when many lines separate the training data?",
+      "expected_pages": [
+        4
+      ],
+      "answerable": true,
+      "expected_answer": "The boundary maximizing the minimum distance to training observations.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        4,
+        2,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "SVMs prefer the boundary that maximizes the minimum distance to the training observations. [S1] [S2]\n\nSVMs prefer a separating boundary with the largest margin from the training observations. [S2]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 4,
+            "chunk_id": "2ccb41f612179dc5025327dd"
+          },
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 2,
+            "chunk_id": "01b959b469f53620c5ddf21d"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 13.09,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-02",
+      "split": "dev",
+      "question": "What is the linear decision score f(x), and which equation defines its boundary?",
+      "expected_pages": [
+        3
+      ],
+      "answerable": true,
+      "expected_answer": "f(x)=wᵀx+b; the decision boundary satisfies wᵀx+b=0.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        3,
+        5,
+        15
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The linear decision score f(x) is defined as wᵀx + b. [S1]\n\nThe decision boundary is defined by the equation wᵀx + b = 0. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 3,
+            "chunk_id": "df6d72a960f74f32de23d4d8"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 14.37,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-03",
+      "split": "dev",
+      "question": "For w=(1,-1), b=0 and x=(2,1), what class is predicted?",
+      "expected_pages": [
+        3
+      ],
+      "answerable": true,
+      "expected_answer": "The score is 1, so the predicted class is +1.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        3,
+        10,
+        6
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "For w = (1, −1), b = 0, and x = (2, 1), the predicted class is +1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 3,
+            "chunk_id": "df6d72a960f74f32de23d4d8"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 11.77,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-04",
+      "split": "dev",
+      "question": "What direction is the weight vector w relative to the separating hyperplane?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "w is normal or perpendicular to the hyperplane.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        3,
+        5,
+        8
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": {
+        "text": "The weight vector w is perpendicular to the separating hyperplane. [S2]\n\nThe distance from a point x₀ to the hyperplane is calculated using the magnitude of w divided by the norm of w. [S2]",
+        "sources": [
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 5,
+            "chunk_id": "bc3bc5ceb659bb30f5145f4c"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 12.81,
+      "review": {
+        "rating": "incorrect",
+        "note": "Correctly states perpendicularity, then adds an incorrect formula: magnitude of w divided by norm(w)."
+      }
+    },
+    {
+      "id": "svm-05",
+      "split": "dev",
+      "question": "How is the perpendicular distance of x0 from w-transpose-x plus b equals zero computed?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "Absolute decision score |wᵀx0+b| divided by the norm of w.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        5,
+        6,
+        3
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The perpendicular distance from a point x₀ to the hyperplane defined by wᵀx + b = 0 is computed using the formula d(x₀, H) = |wᵀx₀ + b| / ǁwǁ. S1 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 5,
+            "chunk_id": "bc3bc5ceb659bb30f5145f4c"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 10.24,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-06",
+      "split": "dev",
+      "question": "How do functional margin and geometric margin respond to positive rescaling of w and b?",
+      "expected_pages": [
+        6
+      ],
+      "answerable": true,
+      "expected_answer": "Functional margin changes; geometric margin is unchanged.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        6,
+        7,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The functional margin is affected by scaling w and b by the same positive constant, while the geometric margin remains unchanged. [S1]\n\nExample: Model A (w=(1,-1), b=0) has a functional margin of 1 and a geometric margin of 1/√2. Model B (w=(2,-2), b=0) has a functional margin of 2 and a geometric margin of 1/√2. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 6,
+            "chunk_id": "22ac03c410e8e3a2ccfc2318"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 10.98,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-07",
+      "split": "dev",
+      "question": "After canonical scaling, what are the positive and negative margin hyperplanes?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "wᵀx+b=+1 and wᵀx+b=-1.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        7,
+        9,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The decision boundary is defined by wᵀx + b = 0. [S1]\n\nThe positive margin boundary is defined by wᵀx + b = +1. [S1]\n\nThe negative margin boundary is defined by wᵀx + b = −1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 7,
+            "chunk_id": "138b1e14b7676fd3b34510d1"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 11.09,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-08",
+      "split": "dev",
+      "question": "How wide is the maximum-margin band in terms of the norm of w?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "The total margin width is 2 divided by the norm of w.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        10,
+        7,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": {
+        "text": "The margin width is 2/ǁwǁ. [S1]\n\nThe objective function to minimize is ½ǁwǁ². [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 9,
+            "chunk_id": "e2bb21860189d5fbe05e3a59"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": false,
+      "citation_ids_valid": true,
+      "seconds": 9.1,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-09",
+      "split": "dev",
+      "question": "Which hard-margin training observations are support vectors and what equality do they satisfy?",
+      "expected_pages": [
+        8
+      ],
+      "answerable": true,
+      "expected_answer": "The closest observations on the margin boundaries; yᵢ(wᵀxᵢ+b)=1.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        8,
+        10,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The support vectors are (−1,−1), (−1,1), (1,−1), and (1,1). [S2]\n\nThey satisfy the equality yᵢ(wᵀxᵢ+ b) = 1. [S1] [S2]",
+        "sources": [
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          },
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 8,
+            "chunk_id": "5da8511d7e52dbf0d583ecb1"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.41,
+      "review": {
+        "rating": "partial",
+        "note": "Still gives the worked-example vectors rather than the general definition."
+      }
+    },
+    {
+      "id": "svm-10",
+      "split": "dev",
+      "question": "What usually happens if training points far from the margin are moved?",
+      "expected_pages": [
+        8
+      ],
+      "answerable": true,
+      "expected_answer": "The boundary typically stays unchanged; changing support vectors can change it.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        8,
+        11,
+        7
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Moving points far from the margin typically leaves the boundary unchanged. [S1]\n\nChanging support vectors can change the boundary. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 8,
+            "chunk_id": "5da8511d7e52dbf0d583ecb1"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.08,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-11",
+      "split": "dev",
+      "question": "State the hard-margin SVM optimization objective and constraints.",
+      "expected_pages": [
+        9
+      ],
+      "answerable": true,
+      "expected_answer": "Minimize one half the squared norm of w, subject to yᵢ(wᵀxᵢ+b)>=1 for every observation.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        9,
+        12,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The hard-margin SVM optimization objective is to minimize ½ǁwǁ². [S1]\n\nThe hard-margin SVM constraints are yᵢ(wᵀxᵢ+ b) ≥1, for all i. [S1] [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 9,
+            "chunk_id": "e2bb21860189d5fbe05e3a59"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 10.25,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-12",
+      "split": "dev",
+      "question": "In the six-observation worked example, what are w, b and the decision boundary?",
+      "expected_pages": [
+        10
+      ],
+      "answerable": true,
+      "expected_answer": "w=(1,0), b=0, with boundary x1=0.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        10,
+        5,
+        3
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "w = (1,0) [S1]\n\nb = 0 [S1]\n\nThe decision boundary is x₁ = 0 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.26,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-13",
+      "split": "dev",
+      "question": "In the worked example, list the four support vectors and the margin width.",
+      "expected_pages": [
+        10
+      ],
+      "answerable": true,
+      "expected_answer": "(-1,-1), (-1,1), (1,-1), (1,1); width 2.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        10,
+        8,
+        7
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The four support vectors are (−1,−1), (−1,1), (1,−1), and (1,1) [S1]\n\nThe margin width is 2/||w|| [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 10,
+            "chunk_id": "b1f406966a14f4f676e5f175"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.82,
+      "review": {
+        "rating": "partial",
+        "note": "Still omits numeric margin width 2."
+      }
+    },
+    {
+      "id": "svm-14",
+      "split": "dev",
+      "question": "Why is the added negative example at x=(1.5,0) misclassified by the old boundary?",
+      "expected_pages": [
+        11
+      ],
+      "answerable": true,
+      "expected_answer": "Its signed score is -1.5, below the required 1; it violates the hard-margin constraint.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        11,
+        3,
+        10
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The hard-margin constraint yᵢ(wᵀxᵢ+ b) ≥1 requires that all training observations are separated by the hyperplane. [S1]\n\nWhen a new negative-class observation at x=(1.5,0) is added, it lies inside the region enclosed by positive-class observations. [S1]\n\nThis observation violates the hard-margin constraint because yᵢ(wᵀxᵢ+ b) = (−1)(1.5) = −1.5 < 1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 18.66,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-15",
+      "split": "dev",
+      "question": "What do slack values zero, between zero and one, and greater than one mean?",
+      "expected_pages": [
+        12
+      ],
+      "answerable": true,
+      "expected_answer": "Zero: no margin violation; between zero and one: correctly classified inside the margin; greater than one: misclassified.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        14,
+        13,
+        12
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "answer": {
+        "text": "ξᵢ= 0 indicates that there is no margin violation. [S3]\n\n0 < ξᵢ< 1 indicates that the observation is correctly classified inside the margin. [S3]\n\nξᵢ> 1 indicates that the observation is misclassified. [S3]",
+        "sources": [
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 19.33,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-16",
+      "split": "dev",
+      "question": "How does C change the balance between a large margin and margin violations?",
+      "expected_pages": [
+        13
+      ],
+      "answerable": true,
+      "expected_answer": "Small C makes violations cheaper and favors stronger regularization; large C penalizes violations more.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        13,
+        12,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "C controls the trade-off between prioritizing a large margin and reducing margin violations . [S1] [S2]\n\nA small C value leads to stronger regularization and often a wider margin, accepting more margin violations . [S1]\n\nA large C value prioritizes reducing margin violations, potentially producing a narrower margin . [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 13,
+            "chunk_id": "38cdbd0b39c636ba84934f07"
+          },
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 20.54,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-17",
+      "split": "dev",
+      "question": "How should I grow tomatoes indoors?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture has no gardening instructions; abstain.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        9,
+        11,
+        1
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 12.21,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-18",
+      "split": "dev",
+      "question": "What is the current weather in Delhi?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture has no live weather information; abstain.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        1,
+        2,
+        3
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 11.23,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-19",
+      "split": "holdout",
+      "question": "For boundary x1-x2=0, what is the distance of (2,1) from the line?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "1/sqrt(2), approximately 0.707.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        5,
+        3,
+        10
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The distance from the point (2, 1) to the hyperplane x₁ − x₂ = 0, with w = (1, −1) and b = 0, is approximately 0.707. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 5,
+            "chunk_id": "bc3bc5ceb659bb30f5145f4c"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 13.17,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-20",
+      "split": "holdout",
+      "question": "What is the distance from the decision boundary to either margin boundary?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "1 divided by the norm of w.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        5,
+        7,
+        4
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": {
+        "text": "The distance from a point x₀ to the decision boundary is given by the formula d(x₀, H) = |wᵀx₀ + b| / ǁwǁ. [S1]\n\nThe distance from the decision boundary to each margin boundary is 1/ǁwǁ. [S2]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 5,
+            "chunk_id": "bc3bc5ceb659bb30f5145f4c"
+          },
+          {
+            "id": "S2",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 7,
+            "chunk_id": "138b1e14b7676fd3b34510d1"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 14.35,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-21",
+      "split": "holdout",
+      "question": "What assumption makes the hard-margin problem feasible, and what happens without it?",
+      "expected_pages": [
+        9,
+        11
+      ],
+      "answerable": true,
+      "expected_answer": "Training data must be linearly separable; otherwise hard-margin optimization is infeasible.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        11,
+        9,
+        12
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The hard-margin SVM assumes that a hyperplane can separate all training observations. [S1]\n\nWithout this assumption, the hard-margin optimization becomes infeasible. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 11,
+            "chunk_id": "6e4cec317ae9c7ea4d2292a5"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 9.73,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-22",
+      "split": "holdout",
+      "question": "Which constraint replaces the hard-margin constraint when slack variables are introduced?",
+      "expected_pages": [
+        12
+      ],
+      "answerable": true,
+      "expected_answer": "yᵢ(wᵀxᵢ+b)>=1-xiᵢ, with xiᵢ>=0.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        12,
+        11,
+        9
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The slack variables ξᵢ≥0 replace the hard-margin constraint yᵢ(wᵀxᵢ+ b) ≥1. [S1]\n\nThe soft-margin SVM objective function is minimize over w, b, ξ: ½ǁwǁ² + C Σᵢξᵢ. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 12,
+            "chunk_id": "25f649ddd141355b4797c6fb"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 11.92,
+      "review": {
+        "rating": "partial",
+        "note": "Mentions slack and its nonnegativity, but omits the new relaxed inequality requested."
+      }
+    },
+    {
+      "id": "svm-23",
+      "split": "holdout",
+      "question": "Does increasing C guarantee better test accuracy or perfect classification?",
+      "expected_pages": [
+        13
+      ],
+      "answerable": true,
+      "expected_answer": "No; choose C with validation rather than training accuracy alone.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        13,
+        12,
+        2
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": false,
+      "cites_expected_page": false,
+      "citation_ids_valid": true,
+      "seconds": 6.6,
+      "review": {
+        "rating": "unexpected_abstention",
+        "note": "Regression: the C caveat is present on page 13, but the model declines."
+      }
+    },
+    {
+      "id": "svm-24",
+      "split": "holdout",
+      "question": "What is hinge loss and when is it zero?",
+      "expected_pages": [
+        14
+      ],
+      "answerable": true,
+      "expected_answer": "max(0,1-yᵢf(xᵢ)); zero when yᵢf(xᵢ)>=1.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        14,
+        15,
+        2
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Hinge loss is defined as L_hinge(yᵢ, f(xᵢ)) = max(0, 1 −yᵢf(xᵢ)) S1 [S1]\n\nHinge loss is zero when yᵢf(xᵢ) ≥ 1 S1 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 14,
+            "chunk_id": "3c60e4eb0eb8ea9835b3f2e9"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 11.54,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-25",
+      "split": "holdout",
+      "question": "Can a correctly classified observation have positive hinge loss?",
+      "expected_pages": [
+        14
+      ],
+      "answerable": true,
+      "expected_answer": "Yes, when its signed score is between 0 and 1, inside the margin.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        14,
+        15,
+        11
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "A correctly classified observation can have positive hinge loss. [S1]\n\nThe hinge loss is defined as max(0, 1 − yᵢf(xᵢ)). [S1]\n\nIf yᵢf(xᵢ) < 1, then the hinge loss is positive. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 14,
+            "chunk_id": "3c60e4eb0eb8ea9835b3f2e9"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 11.58,
+      "review": {
+        "rating": "correct_complete",
+        "note": "Requested information is supported by the cited lecture pages."
+      }
+    },
+    {
+      "id": "svm-26",
+      "split": "holdout",
+      "question": "Contrast the output interpretations and training losses of linear SVM and logistic regression.",
+      "expected_pages": [
+        15
+      ],
+      "answerable": true,
+      "expected_answer": "SVM uses hinge loss and outputs decision scores, not probabilities by default; logistic regression uses logistic loss and sigmoid probability estimates.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        15,
+        2,
+        14
+      ],
+      "page_recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": {
+        "text": "Logistic regression uses logistic loss, L_log(z) = log(1 + e^(-z)), which produces probability estimates. [S1]\n\nLinear SVM uses hinge loss, L_hinge(z) = max(0, 1 −z), which produces decision scores. [S1]\n\nThe hinge loss becomes zero when z ≥ 1, indicating correctly classified data beyond the margin. [S1]\n\nThe hinge loss is greater than 1 when yᵢf(xᵢ) < 0, indicating misclassification. [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 15,
+            "chunk_id": "b668428f3eabb6937dfdab57"
+          },
+          {
+            "id": "S3",
+            "source": "iml_Week 9_SVM_Lecture_1.pdf",
+            "page_number": 14,
+            "chunk_id": "3c60e4eb0eb8ea9835b3f2e9"
+          }
+        ],
+        "insufficient_context": false
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": true,
+      "citation_ids_valid": true,
+      "seconds": 11.43,
+      "review": {
+        "rating": "partial",
+        "note": "Identifies losses and output types, but loosely attributes outputs to the loss function and omits sigmoid."
+      }
+    },
+    {
+      "id": "svm-27",
+      "split": "holdout",
+      "question": "Does this lecture give the radial basis function kernel formula or a kernel-SVM dual derivation?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No kernel formula or dual derivation appears in this lecture; abstain.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        9,
+        15,
+        12
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 6.58,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-28",
+      "split": "holdout",
+      "question": "What learning rate and batch size were used to train the SVM in this lecture?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No training learning rate or batch size is specified; abstain.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        13,
+        15,
+        9
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 6.74,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-29",
+      "split": "holdout",
+      "question": "What is the exact test-set accuracy achieved by the worked example?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No test-set accuracy is reported; abstain.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        10,
+        13,
+        6
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 6.7,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    },
+    {
+      "id": "svm-30",
+      "split": "holdout",
+      "question": "Who won the latest cricket World Cup?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture does not cover cricket results; abstain.",
+      "strategy": "hybrid",
+      "prompt_sha256": "7c8c83ea2be887c688f5576616eb0556d554c269080dbd4ca2161d96480c4101",
+      "chat_model": "gemma3:4b",
+      "retrieved_pages": [
+        1,
+        2,
+        15
+      ],
+      "page_recall_at_3": null,
+      "reciprocal_rank": null,
+      "answer": {
+        "text": "The retrieved pages don't provide enough information to answer.",
+        "sources": [],
+        "insufficient_context": true
+      },
+      "correct_abstention_decision": true,
+      "cites_expected_page": null,
+      "citation_ids_valid": true,
+      "seconds": 6.18,
+      "review": {
+        "rating": "correct_abstention",
+        "note": "Requested information is absent from the lecture."
+      }
+    }
+  ]
+}

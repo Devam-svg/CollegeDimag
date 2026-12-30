@@ -1,0 +1,441 @@
+{
+  "embedding_model": "embeddinggemma",
+  "chat_model": "gemma3:4b",
+  "corpora": [
+    {
+      "subject": "Machine Learning",
+      "kind": "lecture",
+      "cases": 30
+    },
+    {
+      "subject": "Operating Systems",
+      "kind": "authored benchmark notes",
+      "cases": 12
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "kind": "authored benchmark notes",
+      "cases": 12
+    }
+  ],
+  "retrieval": [
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 240,
+      "strategy": "keyword",
+      "chunks": 61,
+      "recall_at_5": 0.9583333333333334,
+      "mrr_at_5": 0.8333333333333334,
+      "median_ranking_ms": 0.711229513399303
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 240,
+      "strategy": "semantic",
+      "chunks": 61,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.7479166666666667,
+      "median_ranking_ms": 13.441937509924173
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 240,
+      "strategy": "hybrid",
+      "chunks": 61,
+      "recall_at_5": 0.9583333333333334,
+      "mrr_at_5": 0.7986111111111112,
+      "median_ranking_ms": 13.95562500692904
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 600,
+      "strategy": "keyword",
+      "chunks": 27,
+      "recall_at_5": 0.9583333333333334,
+      "mrr_at_5": 0.8958333333333334,
+      "median_ranking_ms": 0.3881245502270758
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 600,
+      "strategy": "semantic",
+      "chunks": 27,
+      "recall_at_5": 0.9583333333333334,
+      "mrr_at_5": 0.8888888888888888,
+      "median_ranking_ms": 5.983729031868279
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 600,
+      "strategy": "hybrid",
+      "chunks": 27,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9270833333333334,
+      "median_ranking_ms": 6.3492709887214005
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 1200,
+      "strategy": "keyword",
+      "chunks": 15,
+      "recall_at_5": 0.9583333333333334,
+      "mrr_at_5": 0.9305555555555556,
+      "median_ranking_ms": 0.8043539710342884
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 1200,
+      "strategy": "semantic",
+      "chunks": 15,
+      "recall_at_5": 0.9583333333333334,
+      "mrr_at_5": 0.8611111111111112,
+      "median_ranking_ms": 3.3838750096037984
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 1200,
+      "strategy": "hybrid",
+      "chunks": 15,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9097222222222222,
+      "median_ranking_ms": 3.7419580621644855
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 240,
+      "strategy": "keyword",
+      "chunks": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 0.13070798013359308
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 240,
+      "strategy": "semantic",
+      "chunks": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 2.878582978155464
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 240,
+      "strategy": "hybrid",
+      "chunks": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 2.0993335056118667
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 600,
+      "strategy": "keyword",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 0.10920799104496837
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 600,
+      "strategy": "semantic",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.3077500043436885
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 600,
+      "strategy": "hybrid",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.1084580328315496
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 1200,
+      "strategy": "keyword",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 0.11308299144729972
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 1200,
+      "strategy": "semantic",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.7931460170075297
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 1200,
+      "strategy": "hybrid",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.2202290236018598
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 240,
+      "strategy": "keyword",
+      "chunks": 7,
+      "recall_at_5": 0.9166666666666666,
+      "mrr_at_5": 0.9166666666666666,
+      "median_ranking_ms": 0.10429148096591234
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 240,
+      "strategy": "semantic",
+      "chunks": 7,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 2.6390000130049884
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 240,
+      "strategy": "hybrid",
+      "chunks": 7,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.891083491500467
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 600,
+      "strategy": "keyword",
+      "chunks": 3,
+      "recall_at_5": 0.9166666666666666,
+      "mrr_at_5": 0.9166666666666666,
+      "median_ranking_ms": 0.08506252197548747
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 600,
+      "strategy": "semantic",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.2575204600580037
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 600,
+      "strategy": "hybrid",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 1.0461244964972138
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 1200,
+      "strategy": "keyword",
+      "chunks": 3,
+      "recall_at_5": 0.9166666666666666,
+      "mrr_at_5": 0.9166666666666666,
+      "median_ranking_ms": 0.10483351070433855
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 1200,
+      "strategy": "semantic",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 0.6998124299570918
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 1200,
+      "strategy": "hybrid",
+      "chunks": 3,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "median_ranking_ms": 0.714832975063473
+    }
+  ],
+  "answer_samples": [
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 240,
+      "question": "What decision boundary does SVM prefer when many lines separate the training data?",
+      "reference": "The boundary maximizing the minimum distance to training observations.",
+      "seconds": 7.256428833003156,
+      "answer": {
+        "text": "SVMs prefer the decision boundary that maximizes the distance from its closest training point. [S1] [S2] [S3]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 4
+          },
+          {
+            "id": "S2",
+            "page_number": 2
+          },
+          {
+            "id": "S3",
+            "page_number": 4
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 600,
+      "question": "What decision boundary does SVM prefer when many lines separate the training data?",
+      "reference": "The boundary maximizing the minimum distance to training observations.",
+      "seconds": 6.862864708993584,
+      "answer": {
+        "text": "SVMs prefer the decision boundary that maximizes the minimum distance to the training observations. S1, S2 [S1] [S2]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 4
+          },
+          {
+            "id": "S2",
+            "page_number": 2
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Machine Learning",
+      "chunk_chars": 1200,
+      "question": "What decision boundary does SVM prefer when many lines separate the training data?",
+      "reference": "The boundary maximizing the minimum distance to training observations.",
+      "seconds": 9.566352791967802,
+      "answer": {
+        "text": "SVMs prefer the boundary that maximizes the minimum distance to the training observations. [S1] [S2]\n\nSVMs prefer a separating boundary with the largest margin from the training observations. [S2]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 4
+          },
+          {
+            "id": "S2",
+            "page_number": 2
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 240,
+      "question": "What does a TLB cache?",
+      "reference": "Page-table translations.",
+      "seconds": 8.555320458021015,
+      "answer": {
+        "text": "A TLB caches page-table translations. [S1]\n\nOn a TLB miss, translation must be looked up. [S1]\n\nIf the page is resident and permissions allow access, the translation can be cached and execution can continue. [S2]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 1
+          },
+          {
+            "id": "S2",
+            "page_number": 1
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 600,
+      "question": "What does a TLB cache?",
+      "reference": "Page-table translations.",
+      "seconds": 6.844339833012782,
+      "answer": {
+        "text": "A TLB caches page-table translations [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 1
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Operating Systems",
+      "chunk_chars": 1200,
+      "question": "What does a TLB cache?",
+      "reference": "Page-table translations.",
+      "seconds": 6.832040708977729,
+      "answer": {
+        "text": "A TLB caches page-table translations [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 1
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 240,
+      "question": "How is the degree sum related to the edge count?",
+      "reference": "Degree sum equals twice the edge count.",
+      "seconds": 6.6967924169730395,
+      "answer": {
+        "text": "The degree sum of a graph is equal to twice the number of edges. S1 [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 1
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 600,
+      "question": "How is the degree sum related to the edge count?",
+      "reference": "Degree sum equals twice the edge count.",
+      "seconds": 7.519919165992178,
+      "answer": {
+        "text": "The degree sum of a graph is equal to twice the number of edges. This is stated in the handshaking lemma S1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 1
+          }
+        ],
+        "insufficient_context": false
+      }
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "chunk_chars": 1200,
+      "question": "How is the degree sum related to the edge count?",
+      "reference": "Degree sum equals twice the edge count.",
+      "seconds": 7.205533875036053,
+      "answer": {
+        "text": "The degree sum of a graph is equal to twice the number of edges. This is stated in the handshaking lemma S1. [S1]",
+        "sources": [
+          {
+            "id": "S1",
+            "page_number": 1
+          }
+        ],
+        "insufficient_context": false
+      }
+    }
+  ]
+}

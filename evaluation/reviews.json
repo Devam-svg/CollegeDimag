@@ -1,0 +1,302 @@
+{
+  "semantic:svm-01": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "1fa317b81ee084a89e00e3455c5bc3fab90b46c0d76c80a4a0da4c31b078acb9"
+  },
+  "semantic:svm-02": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "dcca0cc4def80d2e51ae1f756409c58be8987b2134326f0f886bb08d158c58db"
+  },
+  "semantic:svm-03": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "d777cf6e9cde418beafd3d0467c06bcc7236d48a58809c1b8899e2ab897dd445"
+  },
+  "semantic:svm-04": {
+    "rating": "unexpected_abstention",
+    "note": "Expected page 5 was missing from the retrieved set.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-05": {
+    "rating": "unexpected_abstention",
+    "note": "The formula is present on retrieved page 5, but the model declined.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-06": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "6e7c5561b5f987cf1ed9464e167297ca420cde15798d2999f70cf170d6f07b05"
+  },
+  "semantic:svm-07": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "7c95b9e6798c65b76530cfbc28996845843f6e6b3e84199e557c93827318e8ed"
+  },
+  "semantic:svm-08": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "b74eeea2a374fbde15f6d810fe1e3e4c58ea4edf1546af4cdeee9ddaa5d8da5f"
+  },
+  "semantic:svm-09": {
+    "rating": "partial",
+    "note": "Lists support vectors for the worked example, omitting the general closest-observations definition.",
+    "answer_sha256": "fbca28a9ccf663e75ddecd02e0718ec22306f9028957bd3dab9196802bde6d57"
+  },
+  "semantic:svm-10": {
+    "rating": "unexpected_abstention",
+    "note": "The relevant page 8 was retrieved third, but the model declined.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-11": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "9b0d54f1956ce6b1eed51429d524c9b1334cf27dd99fe61d3bf6d9cd9126af67"
+  },
+  "semantic:svm-12": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "01e313ad3d954bc4fa8fa6693e19c2a593e1f0adf461e29e819df710b9ad4094"
+  },
+  "semantic:svm-13": {
+    "rating": "partial",
+    "note": "Lists the vectors but gives only the general width formula, omitting the requested numeric width 2.",
+    "answer_sha256": "68a8ef3277506bd05634344aadc9f973eff44faec110a96597ffcd2c4d3a5f1a"
+  },
+  "semantic:svm-14": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "d728d164b1c1f135a516cbe9a474717a1af8ed188408618f0dacc5e89ddd5706"
+  },
+  "semantic:svm-15": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "17a57d63f43557af229eeeb576e14e131c3aa0958d2452d7aa39e8211a939fc8"
+  },
+  "semantic:svm-16": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "05a0613412ab5360ee00053dd0aaa528143f7685a803142a15eb29ad030e8b14"
+  },
+  "semantic:svm-17": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-18": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-19": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "9ae98fafca4a43208ad1f0c4d64d4e2be9bea6b033c7b2ee8150e459b2e6a316"
+  },
+  "semantic:svm-20": {
+    "rating": "unexpected_abstention",
+    "note": "Page 7 contains 1/norm(w), but the model declined.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-21": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "59f299d73ffb7b0e097b93df043fdbab0217bd8851afa5ead25cc3bea8d7ba3e"
+  },
+  "semantic:svm-22": {
+    "rating": "partial",
+    "note": "Gives the relaxed classification inequality but omits nonnegative slack.",
+    "answer_sha256": "d26a0dfbf61ad29b5ea4be90852cac713885cbad86348dc2c344ddec7383e936"
+  },
+  "semantic:svm-23": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "0e8e286d74b419c4ea899f598b28eb4c4e221de68fba98e06b53f0ea52bc86c0"
+  },
+  "semantic:svm-24": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "5523ee9272ebe428bdfe072449783d927cfa573f99965df578a7211f0eb5d56d"
+  },
+  "semantic:svm-25": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "803478edcd77a097a2698f930eb5181b36ff5af21d7d27582b0506e925fc98a1"
+  },
+  "semantic:svm-26": {
+    "rating": "partial",
+    "note": "Explains the losses but omits the requested output interpretations.",
+    "answer_sha256": "5b8659c44b6e5c07f00c9e6e9db88d5afc4adeb76d810495118e0af2262d7fe2"
+  },
+  "semantic:svm-27": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-28": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-29": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "semantic:svm-30": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-01": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "516eb98dd3bed7cd3ece1401140a3696914424ee23e361a0ee300971684950e9"
+  },
+  "hybrid:svm-02": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "6fe268adafa7b9bf11bf15e84b3c80eb3f56c92f295363209ad2a7290343d082"
+  },
+  "hybrid:svm-03": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "6bdd49435a47772aed50418da805df500c6401bf05c96d9ce67ecc2d8631d926"
+  },
+  "hybrid:svm-04": {
+    "rating": "incorrect",
+    "note": "Correctly states perpendicularity, then adds an incorrect formula: magnitude of w divided by norm(w).",
+    "answer_sha256": "72cb9c7dae9a8d92fec119c48c26926b53a0043088701fff32ad7758536da24b"
+  },
+  "hybrid:svm-05": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "ef59fef4023c0bf438d698bdaa53f5e5ac117122404bf050e591c75c316df032"
+  },
+  "hybrid:svm-06": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "00a3529d1a56fbc75862f2aea770eb385481a172d2262642fbe36d4fc907496c"
+  },
+  "hybrid:svm-07": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "5c8adaa660647042eaecde3aa210f8002f9a41e1b1aee27d7c53bbec161d53f3"
+  },
+  "hybrid:svm-08": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "c9712aa8ad434d885bd43eaf0499d1d9139a9fe3eb1baed9943fbb9a4a80f677"
+  },
+  "hybrid:svm-09": {
+    "rating": "partial",
+    "note": "Still gives the worked-example vectors rather than the general definition.",
+    "answer_sha256": "b7fe2b29df661a186cd0cc2eb377a118084d9ba021f9cac0e6c24993bbcfcc00"
+  },
+  "hybrid:svm-10": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "0079eb046116818ba0148fa8c6127182a733bee4c87066da3705e7cc48cc83b5"
+  },
+  "hybrid:svm-11": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "6222d1cbb11eec54ce3e4b5d66b3fbef8f21bd4575860384b925ffd8c862aae3"
+  },
+  "hybrid:svm-12": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "04795e646d1c0bed5a1ab81f6300e73230e0394eeac2d663529365cdff975255"
+  },
+  "hybrid:svm-13": {
+    "rating": "partial",
+    "note": "Still omits numeric margin width 2.",
+    "answer_sha256": "256e0e08928f5b5e46c21376adec41d305bcf92e794db1a910d84c0b9b590aaf"
+  },
+  "hybrid:svm-14": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "4ba3e3e94fdf09400220418c23d08658e6fa32a0a53dacbd1654eb7e142ef0f2"
+  },
+  "hybrid:svm-15": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "2e9354b1b1a1d5ded1e5f4e6dd8601746fecb3bf3865299adde519c4951fd2b0"
+  },
+  "hybrid:svm-16": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "134ada3f720d7e87fc7c14d4e63aa5414c156158ec77fce20bf33a352de4aad6"
+  },
+  "hybrid:svm-17": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-18": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-19": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "98814e24c029cd7bc1dd989e96cc08e652ee5f6788a189cd6fd81a866c1fb52a"
+  },
+  "hybrid:svm-20": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "0f1bfc97f7581bc42e6bff088645854befdd2a0902366cd0a03d093a31977aad"
+  },
+  "hybrid:svm-21": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "7ec930205880250b68cfda2816098e0c580e69076653908ce5fc79151593b1ab"
+  },
+  "hybrid:svm-22": {
+    "rating": "partial",
+    "note": "Mentions slack and its nonnegativity, but omits the new relaxed inequality requested.",
+    "answer_sha256": "33fd425cbb38bbef5836493d37913591872f8415796eb68fe25c69267ef69b9e"
+  },
+  "hybrid:svm-23": {
+    "rating": "unexpected_abstention",
+    "note": "Regression: the C caveat is present on page 13, but the model declines.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-24": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "c81009c524ef3a8b780153d46f78b7ee60da624adb14fe0370b353e5e6c321dc"
+  },
+  "hybrid:svm-25": {
+    "rating": "correct_complete",
+    "note": "Requested information is supported by the cited lecture pages.",
+    "answer_sha256": "d396762b84c9abab74a4f954718a5874376284824f1c66ea935c00d4c052d3ec"
+  },
+  "hybrid:svm-26": {
+    "rating": "partial",
+    "note": "Identifies losses and output types, but loosely attributes outputs to the loss function and omits sigmoid.",
+    "answer_sha256": "07a4b0803376a8e6462479b51349ab3e9bff491b4c41228dcfd655bb805bc704"
+  },
+  "hybrid:svm-27": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-28": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-29": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  },
+  "hybrid:svm-30": {
+    "rating": "correct_abstention",
+    "note": "Requested information is absent from the lecture.",
+    "answer_sha256": "90330803c39956ca1dfc317afee27c13c841c9958683f26ddac9f91fc1a94a2c"
+  }
+}

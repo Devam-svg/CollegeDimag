@@ -1,8 +1,38 @@
 # CollegeDimag
 
+The study workspace includes past exam analysis, rubric-based feedback, and downloadable formula sheets. See the [multi-subject benchmark](evaluation/COURSE_REPORT.md) for the retrieval and answer experiments.
+
 An academic PDF assistant built from first principles: extract pages, create
 overlapping chunks, embed them, retrieve by cosine similarity, and generate an
-answer with PDF/page citations. Phase 1 is a command-line RAG engine, not a web app.
+answer with PDF/page citations. Phase 1 provides the command-line RAG engine;
+Phase 2 adds a local browser app with subjects, PDF uploads, saved conversations,
+and original-page citation previews. Phase 3 adds evaluated hybrid retrieval,
+cited lecture summaries and a dark theme. Read [the Phase 3 guide](docs/PHASE3.md).
+
+## Open the study app
+
+```bash
+sh scripts/run_app.sh
+```
+
+Open http://127.0.0.1:8501. Start Ollama in another Terminal if it is stopped.
+Read [the Phase 2 guide](docs/PHASE2.md) for usage, storage, implementation, and
+validation. The original five-day learning roadmap below remains unchanged.
+
+## Open CollegeDimag on a phone
+
+Connect your phone and Mac to the same trusted Wi-Fi. Stop any existing
+CollegeDimag server, start the app with mobile access enabled, and open the
+printed **Phone URL** in Safari or Chrome:
+
+```bash
+sh scripts/run_app.sh --mobile
+```
+
+Keep the Mac awake while you use the app. Ollama runs on the Mac. Mobile mode is
+for a trusted private network because the workspace does not ask visitors to
+sign in. Stop the server when you finish. If the app cannot detect Wi-Fi, look up the Mac’s Wi-Fi IPv4 address in
+System Settings and set `COLLEGEDIMAG_WIFI_IP` when launching. Some guest Wi-Fi networks block connections between devices.
 
 ## Setup on an Apple Silicon Mac
 

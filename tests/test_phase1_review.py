@@ -68,3 +68,31 @@ def test_known_inline_citation_is_rendered_once():
         "claims": [{"text": "A claim [S1]", "source_ids": ["S1"]}]}
     answer = answer_question(small_index(), "margin", provider)
     assert answer.text.count("[S1]") == 1
+
+
+@pytest.mark.parametrize('marker', ['[S1, S99]', '[S99, S1]'])
+def test_grouped_inline_markers_cannot_bypass_validation(marker):
+    provider = ControlledProvider()
+    provider.generate = lambda *args: {'evidence_summary': 'Evidence', 'status': 'answer',
+        'claims': [{'text': 'A claim ' + marker, 'source_ids': ['S1']}]}
+    with pytest.raises(ProviderError):
+        answer_question(small_index(), 'margin', provider)
+
+
+def test_redundant_grouped_markers_are_normalized():
+    provider = ControlledProvider()
+    provider.generate = lambda *args: {'evidence_summary': 'Evidence', 'status': 'answer',
+        'claims': [{'text': 'A claim [S1, S1]', 'source_ids': ['S1']}]}
+    assert answer_question(small_index(), 'margin', provider).text == 'A claim [S1]'
+
+
+def test_model_prompt_excludes_internal_document_ids_and_similarity_scores():
+    provider = ControlledProvider()
+    original = provider.generate
+    def checked(instructions, user_input, schema):
+        import json
+        source = json.loads(user_input)['sources'][0]
+        assert set(source) == {'id', 'source', 'page_number', 'text'}
+        return original(instructions, user_input, schema)
+    provider.generate = checked
+    answer_question(small_index(), 'margin', provider)

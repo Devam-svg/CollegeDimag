@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 import pymupdf
 
@@ -8,6 +8,7 @@ class PageRecord(TypedDict):
     source: str
     page_number: int
     text: str
+    document_id: NotRequired[str]
 
 
 def extract_pdf_pages(pdf_path: str | Path) -> list[PageRecord]:

@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "source": "iml_Week 9_SVM_Lecture_1.pdf",
+  "page_numbering": "Physical PDF pages, 1-based",
+  "cases": [
+    {
+      "id": "svm-01",
+      "split": "dev",
+      "question": "What decision boundary does SVM prefer when many lines separate the training data?",
+      "expected_pages": [
+        4
+      ],
+      "answerable": true,
+      "expected_answer": "The boundary maximizing the minimum distance to training observations."
+    },
+    {
+      "id": "svm-02",
+      "split": "dev",
+      "question": "What is the linear decision score f(x), and which equation defines its boundary?",
+      "expected_pages": [
+        3
+      ],
+      "answerable": true,
+      "expected_answer": "f(x)=wᵀx+b; the decision boundary satisfies wᵀx+b=0."
+    },
+    {
+      "id": "svm-03",
+      "split": "dev",
+      "question": "For w=(1,-1), b=0 and x=(2,1), what class is predicted?",
+      "expected_pages": [
+        3
+      ],
+      "answerable": true,
+      "expected_answer": "The score is 1, so the predicted class is +1."
+    },
+    {
+      "id": "svm-04",
+      "split": "dev",
+      "question": "What direction is the weight vector w relative to the separating hyperplane?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "w is normal or perpendicular to the hyperplane."
+    },
+    {
+      "id": "svm-05",
+      "split": "dev",
+      "question": "How is the perpendicular distance of x0 from w-transpose-x plus b equals zero computed?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "Absolute decision score |wᵀx0+b| divided by the norm of w."
+    },
+    {
+      "id": "svm-06",
+      "split": "dev",
+      "question": "How do functional margin and geometric margin respond to positive rescaling of w and b?",
+      "expected_pages": [
+        6
+      ],
+      "answerable": true,
+      "expected_answer": "Functional margin changes; geometric margin is unchanged."
+    },
+    {
+      "id": "svm-07",
+      "split": "dev",
+      "question": "After canonical scaling, what are the positive and negative margin hyperplanes?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "wᵀx+b=+1 and wᵀx+b=-1."
+    },
+    {
+      "id": "svm-08",
+      "split": "dev",
+      "question": "How wide is the maximum-margin band in terms of the norm of w?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "The total margin width is 2 divided by the norm of w."
+    },
+    {
+      "id": "svm-09",
+      "split": "dev",
+      "question": "Which hard-margin training observations are support vectors and what equality do they satisfy?",
+      "expected_pages": [
+        8
+      ],
+      "answerable": true,
+      "expected_answer": "The closest observations on the margin boundaries; yᵢ(wᵀxᵢ+b)=1."
+    },
+    {
+      "id": "svm-10",
+      "split": "dev",
+      "question": "What usually happens if training points far from the margin are moved?",
+      "expected_pages": [
+        8
+      ],
+      "answerable": true,
+      "expected_answer": "The boundary typically stays unchanged; changing support vectors can change it."
+    },
+    {
+      "id": "svm-11",
+      "split": "dev",
+      "question": "State the hard-margin SVM optimization objective and constraints.",
+      "expected_pages": [
+        9
+      ],
+      "answerable": true,
+      "expected_answer": "Minimize one half the squared norm of w, subject to yᵢ(wᵀxᵢ+b)>=1 for every observation."
+    },
+    {
+      "id": "svm-12",
+      "split": "dev",
+      "question": "In the six-observation worked example, what are w, b and the decision boundary?",
+      "expected_pages": [
+        10
+      ],
+      "answerable": true,
+      "expected_answer": "w=(1,0), b=0, with boundary x1=0."
+    },
+    {
+      "id": "svm-13",
+      "split": "dev",
+      "question": "In the worked example, list the four support vectors and the margin width.",
+      "expected_pages": [
+        10
+      ],
+      "answerable": true,
+      "expected_answer": "(-1,-1), (-1,1), (1,-1), (1,1); width 2."
+    },
+    {
+      "id": "svm-14",
+      "split": "dev",
+      "question": "Why is the added negative example at x=(1.5,0) misclassified by the old boundary?",
+      "expected_pages": [
+        11
+      ],
+      "answerable": true,
+      "expected_answer": "Its signed score is -1.5, below the required 1; it violates the hard-margin constraint."
+    },
+    {
+      "id": "svm-15",
+      "split": "dev",
+      "question": "What do slack values zero, between zero and one, and greater than one mean?",
+      "expected_pages": [
+        12
+      ],
+      "answerable": true,
+      "expected_answer": "Zero: no margin violation; between zero and one: correctly classified inside the margin; greater than one: misclassified."
+    },
+    {
+      "id": "svm-16",
+      "split": "dev",
+      "question": "How does C change the balance between a large margin and margin violations?",
+      "expected_pages": [
+        13
+      ],
+      "answerable": true,
+      "expected_answer": "Small C makes violations cheaper and favors stronger regularization; large C penalizes violations more."
+    },
+    {
+      "id": "svm-17",
+      "split": "dev",
+      "question": "How should I grow tomatoes indoors?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture has no gardening instructions; abstain."
+    },
+    {
+      "id": "svm-18",
+      "split": "dev",
+      "question": "What is the current weather in Delhi?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture has no live weather information; abstain."
+    },
+    {
+      "id": "svm-19",
+      "split": "holdout",
+      "question": "For boundary x1-x2=0, what is the distance of (2,1) from the line?",
+      "expected_pages": [
+        5
+      ],
+      "answerable": true,
+      "expected_answer": "1/sqrt(2), approximately 0.707."
+    },
+    {
+      "id": "svm-20",
+      "split": "holdout",
+      "question": "What is the distance from the decision boundary to either margin boundary?",
+      "expected_pages": [
+        7
+      ],
+      "answerable": true,
+      "expected_answer": "1 divided by the norm of w."
+    },
+    {
+      "id": "svm-21",
+      "split": "holdout",
+      "question": "What assumption makes the hard-margin problem feasible, and what happens without it?",
+      "expected_pages": [
+        9,
+        11
+      ],
+      "answerable": true,
+      "expected_answer": "Training data must be linearly separable; otherwise hard-margin optimization is infeasible."
+    },
+    {
+      "id": "svm-22",
+      "split": "holdout",
+      "question": "Which constraint replaces the hard-margin constraint when slack variables are introduced?",
+      "expected_pages": [
+        12
+      ],
+      "answerable": true,
+      "expected_answer": "yᵢ(wᵀxᵢ+b)>=1-xiᵢ, with xiᵢ>=0."
+    },
+    {
+      "id": "svm-23",
+      "split": "holdout",
+      "question": "Does increasing C guarantee better test accuracy or perfect classification?",
+      "expected_pages": [
+        13
+      ],
+      "answerable": true,
+      "expected_answer": "No; choose C with validation rather than training accuracy alone."
+    },
+    {
+      "id": "svm-24",
+      "split": "holdout",
+      "question": "What is hinge loss and when is it zero?",
+      "expected_pages": [
+        14
+      ],
+      "answerable": true,
+      "expected_answer": "max(0,1-yᵢf(xᵢ)); zero when yᵢf(xᵢ)>=1."
+    },
+    {
+      "id": "svm-25",
+      "split": "holdout",
+      "question": "Can a correctly classified observation have positive hinge loss?",
+      "expected_pages": [
+        14
+      ],
+      "answerable": true,
+      "expected_answer": "Yes, when its signed score is between 0 and 1, inside the margin."
+    },
+    {
+      "id": "svm-26",
+      "split": "holdout",
+      "question": "Contrast the output interpretations and training losses of linear SVM and logistic regression.",
+      "expected_pages": [
+        15
+      ],
+      "answerable": true,
+      "expected_answer": "SVM uses hinge loss and outputs decision scores, not probabilities by default; logistic regression uses logistic loss and sigmoid probability estimates."
+    },
+    {
+      "id": "svm-27",
+      "split": "holdout",
+      "question": "Does this lecture give the radial basis function kernel formula or a kernel-SVM dual derivation?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No kernel formula or dual derivation appears in this lecture; abstain."
+    },
+    {
+      "id": "svm-28",
+      "split": "holdout",
+      "question": "What learning rate and batch size were used to train the SVM in this lecture?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No training learning rate or batch size is specified; abstain."
+    },
+    {
+      "id": "svm-29",
+      "split": "holdout",
+      "question": "What is the exact test-set accuracy achieved by the worked example?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "No test-set accuracy is reported; abstain."
+    },
+    {
+      "id": "svm-30",
+      "split": "holdout",
+      "question": "Who won the latest cricket World Cup?",
+      "expected_pages": [],
+      "answerable": false,
+      "expected_answer": "The lecture does not cover cricket results; abstain."
+    }
+  ]
+}

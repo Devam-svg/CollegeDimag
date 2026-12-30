@@ -13,6 +13,7 @@ class Chunk:
     start_char: int
     end_char: int
     text: str
+    document_id: str | None = None
 
     def to_dict(self):
         return asdict(self)
@@ -40,9 +41,11 @@ def chunk_pages(pages: list[PageRecord], chunk_size: int = 1200,
                     end = boundaries[-1] + 1
             if text[start:end].strip():
                 identity = f"{page['source']}\0{page['page_number']}\0{start}\0{text[start:end]}"
+                if page.get("document_id"):
+                    identity = page["document_id"] + "\0" + identity
                 chunks.append(Chunk(sha256(identity.encode()).hexdigest()[:24],
                                     page["source"], page["page_number"],
-                                    start, end, text[start:end]))
+                                    start, end, text[start:end], page.get("document_id")))
             if end == len(text):
                 break
             start = max(start + 1, end - overlap)

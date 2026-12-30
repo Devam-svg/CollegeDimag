@@ -45,6 +45,9 @@ class DocumentIndex:
                     not chunk.text.strip() or chunk.start_char < 0 or
                     chunk.end_char - chunk.start_char != len(chunk.text)):
                 raise ValueError("Invalid chunk metadata")
+            if chunk.document_id is not None and (not isinstance(chunk.document_id, str) or
+                    not chunk.document_id.strip()):
+                raise ValueError("Invalid document identity")
             validate_vector(vector)
             dimensions.add(len(vector))
         if len(dimensions) > 1:
@@ -54,7 +57,7 @@ class DocumentIndex:
         self.validate()
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {"version": 2, "provider": self.provider, "embedding_model": self.embedding_model,
+        payload = {"version": 3, "provider": self.provider, "embedding_model": self.embedding_model,
                    "chunks": [chunk.to_dict() for chunk in self.chunks],
                    "vectors": self.vectors}
         # Write then replace, so a failed save cannot destroy a working index.
@@ -73,7 +76,7 @@ class DocumentIndex:
     def load(cls, path):
         try:
             data = json.loads(Path(path).read_text(encoding="utf-8"))
-            if data["version"] not in (1, 2):
+            if data["version"] not in (1, 2, 3):
                 raise ValueError("Unsupported index version")
             return cls(data["embedding_model"], [Chunk(**item) for item in data["chunks"]],
                        data["vectors"], "openai" if data["version"] == 1 else data["provider"])

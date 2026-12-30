@@ -27,6 +27,7 @@ def main(argv=None):
         command.add_argument("--index", default="data/index.json")
         command.add_argument("--top-k", type=int, default=5)
         command.add_argument("--min-score", type=float)
+        command.add_argument("--retrieval", choices=["semantic", "hybrid"], default="hybrid")
         command.add_argument("--json", action="store_true")
         command.add_argument("--provider", choices=["ollama", "openai"], help="Must match the saved index")
         if name == "ask":
@@ -54,7 +55,7 @@ def main(argv=None):
             provider = provider_class(embedding_model=index.embedding_model,
                                       chat_model=getattr(args, "model", None))
             if args.command == "search":
-                hits = search(index, args.question, provider, args.top_k, args.min_score)
+                hits = search(index, args.question, provider, args.top_k, args.min_score, strategy=args.retrieval)
                 result = [{**hit.chunk.to_dict(), "score": hit.score} for hit in hits]
                 if args.json:
                     print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -65,7 +66,7 @@ def main(argv=None):
                         print(f"\n{hit.chunk.source}, page {hit.chunk.page_number} | cosine {hit.score:.3f}")
                         print(hit.chunk.text)
             else:
-                answer = answer_question(index, args.question, provider, args.top_k, args.min_score)
+                answer = answer_question(index, args.question, provider, args.top_k, args.min_score, strategy=args.retrieval)
                 if args.json:
                     print(json.dumps(vars(answer), ensure_ascii=False, indent=2))
                 else:
