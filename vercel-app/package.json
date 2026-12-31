@@ -1,0 +1,1 @@
+{"name":"collegedimag-web","version":"1.0.0","private":true,"type":"module","engines":{"node":"24.x"},"scripts":{"build":"node scripts/build.mjs","test":"node --test"},"dependencies":{"mathjax":"3.2.2","mathjax-full":"3.2.2","pdfjs-dist":"5.4.624","pdfkit":"0.17.2","svg-to-pdfkit":"0.1.8"}}

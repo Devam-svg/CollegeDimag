@@ -9,7 +9,19 @@ Phase 2 adds a local browser app with subjects, PDF uploads, saved conversations
 and original-page citation previews. Phase 3 adds evaluated hybrid retrieval,
 cited lecture summaries and a dark theme. Read [the Phase 3 guide](docs/PHASE3.md).
 
-## Open the study app
+## Hosted app on Vercel
+
+Open **https://collegedimag.vercel.app** on desktop or mobile. The Vercel edition
+is in [`vercel-app/`](vercel-app/README.md). It uses server-side Gemini credentials
+instead of a running Mac or Ollama server. PDFs, indexes and history are stored
+in each browser; use Export study backup / Restore backup to move them between
+devices. Clearing browser storage removes that browser's workspace.
+
+The original Python/Streamlit app and local Ollama workflow remain available
+below. Hosted requests send relevant excerpts and student input to Google's
+Gemini API; the interface explains the free-tier terms before the first request.
+
+## Open the local study app
 
 ```bash
 sh scripts/run_app.sh
